@@ -1,3 +1,4 @@
+```
 class LogParser {
 
   def parse(line: String): (List[(String, String)], List[(String, Boolean)]) = {
@@ -89,3 +90,4 @@ object LogParserStatus extends Enumeration {
   type LineParseStatus = Value
   val KEY, KEY_END, NORMALVALUE, QUOTEDVALUE, KV_END, ESCAPING_DETECTED = Value
 }
+```
