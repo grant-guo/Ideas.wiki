@@ -16,3 +16,5 @@ if(row.isNullAt(index)) {
 ```
 
 The second approach is much better than the first in terms of performance
+
+In Spark API, if the value is null, Row.getInt(..), Row.getLong(...), Row.getDouble(...) throw NullPointerException. Instead, Row.getString(..) return null.
