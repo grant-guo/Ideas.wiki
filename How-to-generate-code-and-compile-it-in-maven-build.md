@@ -2,16 +2,25 @@
 
 ```
  val targetDirectory = new File(args(0))
+
  if (targetDirectory.isDirectory) {
       FileUtils.deleteDirectory(targetDirectory)
  }
+
  val packageDir = new File(args(0) + "/package/of/generated/code")
+
  packageDir.mkdirs()
+
  val config = new Configuration(FreeMark version)
+
  config.setClassLoaderForTemplateLoading(classloader, "package/path/in/classpath")
+
  val template = config.getTemplate(template name)
+
  val dataModel = Map(...)
+
  val out = new OutputStreamWriter(new FileOutputStream(new File(packageDir + s"/${class_name}.scala")))
+
  template.process(WrapAsJava.mapAsJavaMap(dataModel), out)
 ```
 
