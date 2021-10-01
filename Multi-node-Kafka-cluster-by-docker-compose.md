@@ -1,3 +1,5 @@
+docker-compose file:
+```
 version: '2.1'
 services:
   zookeeper1:
@@ -30,7 +32,6 @@ services:
       ZOOKEEPER_SERVERS: zookeeper1:2888:3888;zookeeper2:2888:3888;zookeeper3:2888:3888
     ports:
       - 32181:2181
-
   kafka1:
     container_name: kafka1
     image: confluentinc/cp-kafka:latest
@@ -47,7 +48,6 @@ services:
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: LISTENER_OUTER:PLAINTEXT,LISTENER_INNER:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: LISTENER_INNER
       KAFKA_LOG4J_ROOT_LOGLEVEL: ERROR
-
   kafka2:
     container_name: kafka2
     image: confluentinc/cp-kafka:latest
@@ -64,8 +64,6 @@ services:
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: LISTENER_OUTER:PLAINTEXT,LISTENER_INNER:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: LISTENER_INNER
       KAFKA_LOG4J_ROOT_LOGLEVEL: ERROR
-
-
   kafka3:
     container_name: kafka3
     image: confluentinc/cp-kafka:latest
@@ -94,3 +92,4 @@ services:
       - kafka3
     volumes:
       - /home/gguo/work/env/clickhouse/data:/var/lib/clickhouse
+```
