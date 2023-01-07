@@ -2,8 +2,12 @@ When using `vi` in `Terminator 2.0` and entering `edit` mode, pressing arrow key
 
 In the home directory, create the following file:
 
-```vi .exrc```
+```vi .exrc``` 
 
 put the following into the file
 
 ```set nocompatible```
+
+or run the following command
+
+```echo "set nocompatible" >> ~/.vimrc```
